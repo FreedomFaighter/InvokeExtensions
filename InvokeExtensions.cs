@@ -13,13 +13,11 @@ namespace FormControlInvoke
         /// <exception cref="ArgumentNullException">Control or Action is null when passed to metehod</exception>
         public static void InvokeControlAction(this System.Windows.Forms.Control control, Action action)
         {
-            switch (action)
-            {
-                case null:
-                    throw new ArgumentNullException(nameof(action), "Null lambda value");
-                default:
-                    switch (control.InvokeRequired)
-                    {
+            if(action == null)
+                throw new ArgumentNullException(nameof(action), "Null action value");
+            else
+                switch (control.InvokeRequired)
+                 {
                         case true:
                             control.Invoke(action);
                             break;
@@ -28,9 +26,7 @@ namespace FormControlInvoke
                             break;
                         default:
                             throw new ArgumentNullException(nameof(control.InvokeRequired), "Invoke Required in parent object not set to boolean value");
-                    }
-                    break;
-            }
+                 }
         }
     }
 }
